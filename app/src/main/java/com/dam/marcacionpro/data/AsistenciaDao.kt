@@ -1,15 +1,15 @@
 package com.dam.marcacionpro.data
 
-import androidx.room3.Dao
-import androidx.room3.Insert
-import androidx.room3.Query
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
 
 @Dao
 interface AsistenciaDao {
 
     @Insert
-    fun insertarAsistencia(asistencia: AsistenciaEntity)
+    suspend fun insertarAsistencia(asistencia: AsistenciaEntity)
 
     @Query("SELECT * FROM asistencias ORDER BY id DESC")
-    fun obtenerHistorial(): List<AsistenciaEntity>
+    suspend fun obtenerHistorial(): List<AsistenciaEntity>
 }
