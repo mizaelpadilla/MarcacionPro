@@ -5,35 +5,67 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    android:padding="24dp">
+    android:padding="24dp"
+    android:background="@color/background">
+
+    <View
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:background="@color/accent"
+        android:layout_marginBottom="16dp"/>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="MarcaciónPro"
-        android:textSize="28sp"
+        android:textColor="@color/primary"
+        android:textSize="32sp"
         android:textStyle="bold"
-        android:layout_marginBottom="30dp"/>
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Acceso de Colaboradores"
+        android:textColor="@color/text_color"
+        android:textSize="16sp"
+        android:layout_marginBottom="40dp"/>
 
     <EditText
         android:id="@+id/edtCorreo"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Correo"/>
+        android:layout_height="55dp"
+        android:hint="Usuario / DNI"
+        android:background="@android:color/white"
+        android:padding="12dp"
+        android:drawablePadding="8dp"
+        android:layout_marginBottom="16dp"/>
 
     <EditText
         android:id="@+id/edtPassword"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="55dp"
         android:hint="Contraseña"
         android:inputType="textPassword"
-        android:layout_marginTop="12dp"/>
+        android:background="@android:color/white"
+        android:padding="12dp"
+        android:layout_marginBottom="24dp"/>
 
     <Button
         android:id="@+id/btnIngresar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="55dp"
         android:text="INGRESAR"
-        android:layout_marginTop="20dp"/>
+        android:backgroundTint="@color/primary"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        android:elevation="4dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="¿Olvidó su contraseña?"
+        android:layout_marginTop="24dp"
+        android:textColor="@color/primary"/>
 
 </LinearLayout>

@@ -1,5 +1,6 @@
 package com.dam.marcacionpro.presentation.view
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -36,6 +37,11 @@ class MenuActivity : AppCompatActivity() {
         val txtFinRefri = findViewById<TextView>(R.id.txtFinRefri)
         val txtFecha = findViewById<TextView>(R.id.txtFecha)
         val txtHoraActual = findViewById<TextView>(R.id.txtHoraActual)
+        val txtNombre = findViewById<TextView>(R.id.txtNombre)
+
+        val sharedPref = getSharedPreferences("MarcacionProPrefs", Context.MODE_PRIVATE)
+        val nombreUsuario = sharedPref.getString("NOMBRE_USUARIO", "Colaborador")
+        txtNombre.text = nombreUsuario
 
         txtFecha.text = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
 

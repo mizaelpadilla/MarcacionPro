@@ -7,7 +7,11 @@ import androidx.room.PrimaryKey
 data class AsistenciaEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
+    val idEmpleado: Int,
     val tipoMarcacion: String,
     val fechaHora: String,
-    val estado: String
+    val latitud: Double = 0.0,
+    val longitud: Double = 0.0,
+    val sincronizado: Boolean = false,
+    val estado: String = "PENDIENTE"
 )
