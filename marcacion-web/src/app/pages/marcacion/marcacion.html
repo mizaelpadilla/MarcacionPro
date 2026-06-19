@@ -1,0 +1,181 @@
+<h2 class="page-title-blue">Auditoría de Asistencias</h2>
+<div class="header-inline-left">
+  <button class="btn-action-blue" (click)="abrirModalCrear()">+ Registrar Marcación Manual</button>
+</div>
+
+<div class="table-card-modern">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Trabajador</th>
+        <th>Fecha</th>
+        <th>Entrada</th>
+        <th>Almuerzo</th>
+        <th>Retorno</th>
+        <th>Salida</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (m of listaMarcaciones; track m.idMarcacion) {
+        <tr>
+          <td>{{ m.idMarcacion }}</td>
+          <td class="bold-text">{{ m.empleado?.nombres }} {{ m.empleado?.apellidos }}</td>
+          <td>{{ m.fecha | date:'dd/MM/yyyy' }}</td>
+          <td class="text-success">{{ m.horaEntrada || '--:--' }}</td>
+          <td>{{ m.inicioDescanso || '--:--' }}</td>
+          <td>{{ m.finDescanso || '--:--' }}</td>
+          <td class="text-danger">{{ m.horaSalida || '--:--' }}</td>
+          <td class="acciones">
+            <button class="btn-icon-edit" (click)="verDetalle(m); activarEdicion()" title="Editar">
+                <i class="bi bi-pencil-fill"></i>
+            </button>
+            <button class="btn-icon-delete" (click)="eliminar(m.idMarcacion!)" title="Eliminar">
+                <i class="bi bi-trash3-fill"></i>
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="8" class="no-data">Cargando registros de asistencia diaria...</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<!-- MODAL REGISTRAR MARCACIÓN MANUAL -->
+@if (mostrarModalCrear) {
+<div class="modal-backdrop">
+  <div class="modal-content-solid">
+    <div class="modal-header">
+        <h3>Registrar Nuevo Ingreso</h3>
+        <span class="close-btn" (click)="mostrarModalCrear = false">&times;</span>
+    </div>
+    <div class="modal-body">
+        <div class="form-group full-width" [class.valid]="formularioManual.idEmpleado > 0">
+            <label>Seleccionar Trabajador</label>
+            <div class="input-container">
+                <select [(ngModel)]="formularioManual.idEmpleado">
+                  <option [value]="0" disabled>-- Elija un colaborador --</option>
+                  @for (emp of listaEmpleados; track emp.idEmpleado) {
+                    <option [value]="emp.idEmpleado">{{ emp.apellidos }}, {{ emp.nombres }}</option>
+                  }
+                </select>
+                <i class="bi bi-check-circle-fill validation-check"></i>
+            </div>
+        </div>
+
+        <div class="form-group full-width" [class.valid]="formularioManual.fecha">
+            <label>Fecha de Asistencia</label>
+            <div class="input-container">
+                <input type="date" [(ngModel)]="formularioManual.fecha">
+                <i class="bi bi-check-circle-fill validation-check"></i>
+            </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" [class.valid]="formularioManual.horaEntrada">
+            <label>Hora de Entrada</label>
+            <div class="input-container">
+                <input type="time" [(ngModel)]="formularioManual.horaEntrada">
+                <i class="bi bi-check-circle-fill validation-check"></i>
+            </div>
+          </div>
+          <div class="form-group" [class.valid]="formularioManual.horaSalida">
+            <label>Hora de Salida</label>
+            <div class="input-container">
+                <input type="time" [(ngModel)]="formularioManual.horaSalida">
+                <i class="bi bi-check-circle-fill validation-check"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group" [class.valid]="formularioManual.horaDescanso">
+              <label>Inicio Almuerzo</label>
+              <div class="input-container">
+                  <input type="time" [(ngModel)]="formularioManual.horaDescanso">
+                  <i class="bi bi-check-circle-fill validation-check"></i>
+              </div>
+            </div>
+            <div class="form-group" [class.valid]="formularioManual.horaRegreso">
+              <label>Fin Almuerzo</label>
+              <div class="input-container">
+                  <input type="time" [(ngModel)]="formularioManual.horaRegreso">
+                  <i class="bi bi-check-circle-fill validation-check"></i>
+              </div>
+            </div>
+          </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secundario" (click)="mostrarModalCrear = false">Cancelar</button>
+      <button class="btn-primario" (click)="guardarMarcacionManual()">Guardar Registro</button>
+    </div>
+  </div>
+</div>
+}
+
+<!-- MODAL DETALLE / EDICIÓN -->
+@if (mostrarModalDetalle) {
+<div class="modal-backdrop">
+  <div class="modal-content-solid">
+    <div class="modal-header">
+        <h3>{{ modoEdicion ? 'Corregir Marcación' : 'Detalle de Asistencia' }}</h3>
+        <span class="close-btn" (click)="mostrarModalDetalle = false">&times;</span>
+    </div>
+    <div class="modal-body">
+        <div class="form-group full-width valid">
+            <label>Trabajador</label>
+            <div class="input-container">
+                <input type="text" [value]="marcacionSeleccionada.empleado?.nombres + ' ' + marcacionSeleccionada.empleado?.apellidos" disabled>
+                <i class="bi bi-check-circle-fill validation-check"></i>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group" [class.valid]="marcacionSeleccionada.horaEntrada">
+                <label>Hora Entrada</label>
+                <div class="input-container">
+                    <input type="time" [(ngModel)]="marcacionSeleccionada.horaEntrada" [disabled]="!modoEdicion">
+                    <i class="bi bi-check-circle-fill validation-check"></i>
+                </div>
+            </div>
+            <div class="form-group" [class.valid]="marcacionSeleccionada.horaSalida">
+                <label>Hora Salida</label>
+                <div class="input-container">
+                    <input type="time" [(ngModel)]="marcacionSeleccionada.horaSalida" [disabled]="!modoEdicion">
+                    <i class="bi bi-check-circle-fill validation-check"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group" [class.valid]="marcacionSeleccionada.inicioDescanso">
+                <label>Inicio Almuerzo</label>
+                <div class="input-container">
+                    <input type="time" [(ngModel)]="marcacionSeleccionada.inicioDescanso" [disabled]="!modoEdicion">
+                    <i class="bi bi-check-circle-fill validation-check"></i>
+                </div>
+            </div>
+            <div class="form-group" [class.valid]="marcacionSeleccionada.finDescanso">
+                <label>Fin Almuerzo</label>
+                <div class="input-container">
+                    <input type="time" [(ngModel)]="marcacionSeleccionada.finDescanso" [disabled]="!modoEdicion">
+                    <i class="bi bi-check-circle-fill validation-check"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secundario" (click)="mostrarModalDetalle = false">Cerrar</button>
+      @if (modoEdicion) {
+        <button class="btn-primario" (click)="guardarCambiosMarcacion()">Aplicar Cambios</button>
+      } @else {
+        <button class="btn-primario" (click)="activarEdicion()">Habilitar Edición</button>
+      }
+    </div>
+  </div>
+</div>
+}

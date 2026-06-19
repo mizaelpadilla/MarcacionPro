@@ -1,0 +1,40 @@
+/* ESTILOS ESPECÍFICOS DE LA PÁGINA COLABORADORES */
+.header-inline-left {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.bold-text {
+    font-weight: 600;
+    color: #333;
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-icon-edit, .btn-icon-delete {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.btn-icon-edit { color: #0049ce; }
+.btn-icon-edit:hover { background-color: #e3f2fd; }
+
+.btn-icon-delete { color: #f38a20; }
+.btn-icon-delete:hover { background-color: #fff3e0; }
+
+.no-data {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+    font-style: italic;
+}

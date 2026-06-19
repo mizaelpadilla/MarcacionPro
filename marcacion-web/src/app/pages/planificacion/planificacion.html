@@ -1,0 +1,100 @@
+<h2 class="page-title-blue">Asignación de Personal</h2>
+<div class="header-inline-left">
+  <button class="btn-action-blue" (click)="abrirModalCrear()">+ Nueva Asignación</button>
+</div>
+
+<div class="table-card-modern">
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Empleado</th>
+        <th>Turno Asignado</th>
+        <th>Desde</th>
+        <th>Hasta</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of listaPlanificaciones; track p.idPlanificacion) {
+        <tr>
+          <td>{{ p.idPlanificacion }}</td>
+          <td class="bold-text">{{ p.empleado?.nombres }} {{ p.empleado?.apellidos }}</td>
+          <td><span class="status-pill active" style="background:#e3f2fd; color:#0d47a1;">{{ p.turno?.nombreTurno }}</span></td>
+          <td>{{ p.fechaInicio | date:'dd/MM/yyyy' }}</td>
+          <td>{{ p.fechaFin ? (p.fechaFin | date:'dd/MM/yyyy') : 'Indefinido' }}</td>
+          <td>
+            <span class="status-pill" [class.active]="p.estado">
+              {{ p.estado ? 'Vigente' : 'Inactivo' }}
+            </span>
+          </td>
+          <td class="acciones">
+            <button class="btn-icon-edit" (click)="editar(p)" title="Editar">
+                <i class="bi bi-pencil-square"></i>
+            </button>
+            <button class="btn-icon-delete" (click)="eliminar(p.idPlanificacion!)" title="Inactivar">
+                <i class="bi bi-trash-fill"></i>
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<!-- MODAL REDISEÑADO PLANIFICACIÓN -->
+@if (mostrarModal) {
+<div class="modal-backdrop">
+  <div class="modal-content-solid">
+    <div class="modal-header">
+        <h3>{{ modoEdicion ? 'Editar Asignación' : 'Nueva Asignación' }}</h3>
+        <span class="close-btn" (click)="cerrarModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+        <div class="form-group full-width" [class.valid]="planSeleccionada.idEmpleado > 0">
+            <label>Seleccionar Colaborador:</label>
+            <div class="input-container">
+                <select [(ngModel)]="planSeleccionada.idEmpleado">
+                  <option [value]="0">-- Elegir Empleado --</option>
+                  @for (e of listaEmpleados; track e.idEmpleado) { <option [value]="e.idEmpleado">{{e.nombres}} {{e.apellidos}}</option> }
+                </select>
+                <i class="bi bi-check-circle-fill validation-check"></i>
+            </div>
+        </div>
+
+        <div class="form-group full-width" [class.valid]="planSeleccionada.idTurno > 0">
+            <label>Seleccionar Turno Semanal:</label>
+            <div class="input-container">
+                <select [(ngModel)]="planSeleccionada.idTurno">
+                  <option [value]="0">-- Elegir Turno --</option>
+                  @for (t of listaTurnos; track t.idTurno) { <option [value]="t.idTurno">{{t.nombreTurno}}</option> }
+                </select>
+                <i class="bi bi-check-circle-fill validation-check"></i>
+            </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group" [class.valid]="planSeleccionada.fechaInicio">
+            <label>Fecha de Inicio:</label>
+            <div class="input-container">
+                <input type="date" [(ngModel)]="planSeleccionada.fechaInicio">
+                <i class="bi bi-check-circle-fill validation-check"></i>
+            </div>
+          </div>
+          <div class="form-group" [class.valid]="planSeleccionada.fechaFin">
+            <label>Fecha de Fin (Opcional):</label>
+            <div class="input-container">
+                <input type="date" [(ngModel)]="planSeleccionada.fechaFin">
+                <i class="bi bi-check-circle-fill validation-check"></i>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secundario" (click)="cerrarModal()">Cancelar</button>
+      <button class="btn-primario" (click)="guardar()">Sincronizar Cambios</button>
+    </div>
+  </div>
+</div>
+}
