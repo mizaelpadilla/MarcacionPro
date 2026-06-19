@@ -18,7 +18,8 @@ class AuthViewModel : ViewModel() {
         cargando.value = true
         viewModelScope.launch {
             try {
-                val response = RetrofitClient.apiService.login(LoginRequest(usuario, clave))
+                val request = LoginRequest(usuario.trim(), clave.trim())
+                val response = RetrofitClient.apiService.login(request)
                 if (response.isSuccessful) {
                     loginResult.postValue(response.body())
                 } else {

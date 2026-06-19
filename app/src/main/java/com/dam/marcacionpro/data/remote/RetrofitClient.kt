@@ -9,7 +9,7 @@ object RetrofitClient {
 
     // Cambiar por la IP de tu PC si usas un celular físico
     // 10.0.2.2 es la dirección para acceder al localhost de tu PC desde el emulador
-    private const val BASE_URL = "https://10.0.2.2:7084/"
+    private const val BASE_URL = "http://10.0.2.2:5025/"
 
     private val logging = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
